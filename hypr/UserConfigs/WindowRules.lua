@@ -194,9 +194,9 @@ hl.window_rule({
 hl.window_rule({
 	name = "windowrule-66",
 	match = {
-		class = "^(?i).*t3code.*",
+		class = [[^com\.t3tools\.T3Code$]],
 	},
-	workspace = 3,
+	workspace = "3",
 })
 
 hl.window_rule({
