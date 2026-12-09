@@ -121,4 +121,6 @@ if status is-interactive
     # Dev tools
     abbr -a lg lazygit
     abbr -a v nvim .
+    abbr -a c1 codex1 .
+    abbr -a c2 codex2 .
 end
