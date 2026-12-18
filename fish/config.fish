@@ -123,4 +123,6 @@ if status is-interactive
     abbr -a v nvim .
     abbr -a c1 codex1
     abbr -a c2 codex2
+    abbr -a c3 codex3
+    abbr -a c4 codex4
 end
