@@ -7,7 +7,7 @@ local hyprDir = os.getenv("HOME") .. "/.config/hypr"
 
 local function load_config(rel_path)
   local full_path = hyprDir .. "/" .. rel_path
-  local ok, err = pcall(dofile, full_path)
+  local ok, err = pcall(require, full_path)
   if not ok then
     print("[ERROR] Failed to load " .. rel_path .. ": " .. tostring(err))
   end
