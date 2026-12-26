@@ -336,6 +336,14 @@ hl.window_rule({
 	workspace = 7,
 })
 
+hl.window_rule({
+	name = "windowrule-67",
+	match = {
+		class = "^(?i).*readest.*",
+	},
+	workspace = 7,
+})
+
 -- workspace-8
 
 hl.window_rule({
