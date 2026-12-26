@@ -57,7 +57,7 @@ with sqlite3.connect(database.as_uri() + "?mode=ro", uri=True) as connection:
 
     # An already-running daemon may still use the account's old SQLite directory.
     set -l daemon_option
-    if test "$CODEX_HOME" != "$CODEX_SQLITE_HOME"
+    if set -q __codex_profile_exec; or test "$CODEX_HOME" != "$CODEX_SQLITE_HOME"
         set daemon_option --no-daemon
         for arg in $args
             switch "$arg"
@@ -68,6 +68,10 @@ with sqlite3.connect(database.as_uri() + "?mode=ro", uri=True) as connection:
                     break
             end
         end
+    end
+    # Let Neovim manage the Codex process as its terminal job.
+    if set -q __codex_profile_exec
+        exec codex $daemon_option $args
     end
     command codex $daemon_option $args
 end
